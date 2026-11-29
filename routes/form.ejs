@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: title }) %>
+<main>
+  <h1><%= title %>
+  </h1>
+  
+  <% if (error) { %><p><%= error %></p><% } %>
+
+  <form action="/items" method="POST">
+    <label for="type">Type</label>
+    <select id="type" name="type" required>
+      <option value="">Choose one</option>
+      <option value="Assignment">Assignment</option>
+      <option value="Test">Test</option>
+      <option value="Catch-up">Catch-up task</option>
+    </select>
+
+    <label for="course">Course</label>
+    <input id="course" name="course" type="text" required>
+
+    <label for="title">Title or topic</label>
+    <input id="title" name="title" type="text" required>
+
+    <label for="dueDate">Due or target date</label>
+    <input id="dueDate" name="dueDate" type="date" required>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option>Not started</option>
+      <option>In progress</option>
+      <option>Completed</option>
+    </select>
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes"></textarea>
+
+    <button type="submit">Save item</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

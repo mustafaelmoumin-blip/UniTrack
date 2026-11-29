@@ -1,0 +1,161 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #333333;
+  background-color: #ffffff;
+}
+
+header {
+  padding: 18px 7%;
+  background-color: #6d1028;
+  color: #ffffff;
+}
+
+header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+header .brand {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+header nav {
+  margin-top: 10px;
+}
+
+header nav a {
+  margin-right: 16px;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1100px;
+  min-height: 320px;
+  margin: 30px auto;
+  padding: 32px;
+  background-color: #ffffff;
+}
+
+h1 {
+  color: #6d1028;
+  font-size: 32px;
+}
+
+main p {
+  max-width: 600px;
+  color: #444444;
+  line-height: 1.5;
+}
+
+.button,
+button {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px solid #6d1028;
+  background-color: #b5122b;
+  color: #ffffff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+  background-color: #7a1027;
+}
+
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #d8b7bf;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #f4e6e9;
+  color: #6d1028;
+}
+
+td form {
+  display: inline-block;
+  margin-left: 6px;
+}
+
+td button {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px;
+  border: 1px solid #9a8a8e;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+footer {
+  padding: 14px;
+  background-color: #6d1028;
+  color: #ffffff;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 16px;
+    padding: 22px;
+    overflow-x: auto;
+  }
+
+  header {
+    padding: 16px 5%;
+  }
+
+  table {
+    min-width: 700px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  margin-top: auto;
+}

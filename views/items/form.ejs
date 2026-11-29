@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: title }) %>
+
+<main>
+  <h1><%= title %></h1>
+
+  <% if (error) { %>
+    <p><%= error %></p>
+  <% } %>
+
+  <form action="<%= formAction || '/items' %>" method="POST">
+    <label for="type">Type</label>
+    <select id="type" name="type" required>
+      <option value="">Choose one</option>
+      <option value="Assignment"<%= item.type === 'Assignment' ? ' selected' : '' %>>Assignment</option>
+      <option value="Test"<%= item.type === 'Test' ? ' selected' : '' %>>Test</option>
+      <option value="Catch-up"<%= item.type === 'Catch-up' ? ' selected' : '' %>>Catch-up task</option>
+    </select>
+
+    <label for="course">Course</label>
+    <input id="course" name="course" type="text"
+           value="<%= item.course || '' %>" required>
+
+    <label for="title">Title or topic</label>
+    <input id="title" name="title" type="text"
+           value="<%= item.title || '' %>" required>
+
+    <label for="dueDate">Due or target date</label>
+    <input id="dueDate" name="dueDate" type="date"
+           value="<%= item.dueDate ? new Date(item.dueDate).toISOString().slice(0, 10) : '' %>"
+           required>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="Not started"<%= (!item.status || item.status === 'Not started') ? ' selected' : '' %>>Not started</option>
+      <option value="In progress"<%= item.status === 'In progress' ? ' selected' : '' %>>In progress</option>
+      <option value="Completed"<%= item.status === 'Completed' ? ' selected' : '' %>>Completed</option>
+    </select>
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes"><%= item.notes || '' %></textarea>
+
+    <button type="submit"><%= item._id ? 'Save changes' : 'Save item' %></button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>
