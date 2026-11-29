@@ -1,0 +1,52 @@
+﻿<%- include('../partials/header', { title: title }) %>
+
+<main>
+  <h1><%= title %></h1>
+  <p>Assignments, tests, and catch-up tasks for your courses.</p>
+
+  <p><a class="button" href="/items/new">Add a study item</a></p>
+
+  <% if (error) { %>
+    <p><%= error %></p>
+  <% } else if (items.length === 0) { %>
+    <p>No study items yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Course</th>
+          <th>Title</th>
+          <th>Due date</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% for (let count = 0; count < items.length; count++) { %>
+          <tr>
+            <td><%= items[count].type %></td>
+            <td><%= items[count].course %></td>
+            <td><%= items[count].title %></td>
+            <td><%= items[count].dueDate.toDateString() %></td>
+            <td><%= items[count].status %></td>
+            <td><%= items[count].notes %></td>
+            <td>
+              <a href="/items/<%= items[count]._id %>/edit">Edit</a>
+              <form
+                action="/items/<%= items[count]._id %>/delete"
+                method="POST"
+                onsubmit="return confirm('Delete this item?');">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>
