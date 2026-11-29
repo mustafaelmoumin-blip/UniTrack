@@ -29,7 +29,9 @@ Start the app with `node server.js`, then open [http://localhost:3000](http://lo
 
 GitHub repository: https://github.com/mustafaelmoumin-blip/UniTrack
 
-Live website: to be added after deployment.
+Live website: https://unitrack-zr89.onrender.com/
+
+Project plan: see `UniTrack .docx` in the project folder.
 
 ## Styling note
 
