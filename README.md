@@ -1,36 +1,49 @@
-# UniTrack
+﻿# UniTrack
 
-UniTrack is a study planner for keeping assignments, tests, and catch-up lessons together across courses. Students can check what is coming up, record notes, and update the status of each item.
+UniTrack is a study planner for keeping assignments, tests, and catch-up lessons together across courses. Anyone can view the planner. Students who sign in with Google or GitHub can add, edit, and delete study items.
 
 ## Features
 
 The planner lets students create, view, edit, and delete study items. Each item has a type, course, title, due date, status, and optional notes. Deleting an item asks for confirmation first. The site also has a home page, shared navigation, and a footer.
 
+Google and GitHub sign-in are used to protect changes. Visitors who are not signed in can still open the planner and read the saved items.
+
 ## Built with
 
-The application uses Node.js, Express, EJS, MongoDB Atlas, and Mongoose. Its maroon, red, and white appearance comes from custom CSS written for UniTrack in `public/styles.css`; it does not use a third-party stylesheet.
+Node.js, Express, EJS, MongoDB Atlas, Mongoose, `express-session`, and the custom CSS in `public/styles.css`.
 
 ## Project files
 
-`app.js` configures Express. `server.js` starts the application. The database connection is in `config/db.js`, the study item schema is in `models/StudyItem.js`, and request handling is in `routes/`. Page templates are in `views/`, and the stylesheet is in `public/`.
+`app.js` configures Express and sessions. `server.js` starts the app. `config/db.js` connects to MongoDB. `models/StudyItem.js` defines planner items. `routes/` contains the home, planner, and sign-in routes. Page templates are in `views/`, and the stylesheet is in `public/`.
 
 ## Run locally
 
-Install the project packages with `npm install`. Create a `.env` file in the project folder with your own MongoDB Atlas connection string and a port number:
+Install the packages with `npm install`. In the project folder, create `.env` from `.env.example`. Fill in your MongoDB Atlas URI and the Google and GitHub OAuth app credentials. Keep `.env` private; it is excluded from Git.
 
-```text
-MONGODB_URI=your_mongodb_atlas_connection_string
-PORT=3000
-```
+Use these local callback URLs when registering the OAuth apps:
 
-Start the app with `node server.js`, then open [http://localhost:3000](http://localhost:3000). The app needs a working MongoDB connection to save and display items. Keep `.env` private; it is excluded from Git.
+`http://localhost:3000/auth/google/callback`
+
+`http://localhost:3000/auth/github/callback`
+
+Set a long random value for `SESSION_SECRET`. Keep `SESSION_COOKIE_SECURE=false` for local HTTP testing. Start the app with `node server.js` and visit `http://localhost:3000`.
+
+## Deploy
+
+On Render, add the environment variables from `.env.example` to the web service. Use the deployed callback URLs below in both OAuth app settings and as the matching Render environment values:
+
+`https://unitrack-zr89.onrender.com/auth/google/callback`
+
+`https://unitrack-zr89.onrender.com/auth/github/callback`
+
+Set `SESSION_COOKIE_SECURE=true` on Render and use a separate random `SESSION_SECRET`. Never commit real client secrets.
 
 ## Links
 
-GitHub repository: https://github.com/mustafaelmoumin-blip/UniTrack
+Live website: https://unitrack-zr89.onrender.com/
 
-Live website: to be added after deployment.
+GitHub repository: https://github.com/mustafaelmoumin-blip/UniTrack
 
 ## Styling note
 
-The CSS was written for this project. No third-party stylesheet is used.
+The site uses custom CSS written for UniTrack. No third-party stylesheet is used.

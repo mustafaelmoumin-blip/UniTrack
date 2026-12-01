@@ -2,6 +2,10 @@
 <main>
   <h1>Stay on top of your coursework</h1>
   <p>Organize assignment deadlines, upcoming tests, and lessons to catch up on.</p>
+  <% if (message) { %>
+    <p class="notice"><%= message %></p>
+  <% } %>
+  <p>You can view the planner without signing in. Sign in with Google or GitHub to add, edit, or delete items.</p>
   <p><a class="button" href="/items">Open your study planner</a></p>
 </main>
 <%- include('partials/footer') %>

@@ -4,7 +4,11 @@
   <h1><%= title %></h1>
   <p>Assignments, tests, and catch-up tasks for your courses.</p>
 
-  <p><a class="button" href="/items/new">Add a study item</a></p>
+  <% if (currentUser) { %>
+    <p><a class="button" href="/items/new">Add a study item</a></p>
+  <% } else { %>
+    <p>You can view these items without signing in. Sign in to make changes.</p>
+  <% } %>
 
   <% if (error) { %>
     <p><%= error %></p>
@@ -20,7 +24,7 @@
           <th>Due date</th>
           <th>Status</th>
           <th>Notes</th>
-          <th>Actions</th>
+          <% if (currentUser) { %><th>Actions</th><% } %>
         </tr>
       </thead>
 
@@ -33,15 +37,17 @@
             <td><%= items[count].dueDate.toDateString() %></td>
             <td><%= items[count].status %></td>
             <td><%= items[count].notes %></td>
-            <td>
-              <a href="/items/<%= items[count]._id %>/edit">Edit</a>
-              <form
-                action="/items/<%= items[count]._id %>/delete"
-                method="POST"
-                onsubmit="return confirm('Delete this item?');">
-                <button type="submit">Delete</button>
-              </form>
-            </td>
+            <% if (currentUser) { %>
+              <td>
+                <a href="/items/<%= items[count]._id %>/edit">Edit</a>
+                <form
+                  action="/items/<%= items[count]._id %>/delete"
+                  method="POST"
+                  onsubmit="return confirm('Delete this item?');">
+                  <button type="submit">Delete</button>
+                </form>
+              </td>
+            <% } %>
           </tr>
         <% } %>
       </tbody>
